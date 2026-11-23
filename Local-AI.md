@@ -1,23 +1,23 @@
-# 本机 AI
+**English** · [简体中文](本机AI)
 
-AI 功能**全部可选**，默认不需要。字段识别和填写本身不用任何模型，靠词典、规则和站点适配器。
+The AI features are **all optional** and off the critical path. Recognising and filling fields uses no model at all: it runs on dictionaries, rules and site adapters.
 
-## 三层，从轻到重
+## Three layers, lightest first
 
-| 层 | 是什么 | 需要什么 |
+| Layer | What it is | What it needs |
 |---|---|---|
-| 1. 本地检索 | 从你的简历和已有问答里找最相近的内容（BM25） | 什么都不用 |
-| 2. Chrome 内置 AI | Chrome 自带的 Prompt API 模型 | Chrome 已下载内置模型 |
-| 3. 本机 Ollama | 你自己电脑上运行的 Ollama | 安装 Ollama，并在设置里开启 |
+| 1. Local retrieval | Finds the closest text in your resume and saved answers (BM25) | Nothing |
+| 2. Chrome built-in AI | The model behind Chrome's Prompt API | Chrome has downloaded its built-in model |
+| 3. Local Ollama | Ollama running on your own computer | Ollama installed, and switched on in the settings |
 
-在设置里三选一：「仅纯本地 BM25 记忆检索」只用第 1 层；「BM25 + Chrome 内置端侧 AI」用前两层；「启用本机回环 Ollama 服务」三层都用。前一层不够用时才往下一层走。Ollama 只能是 `http://127.0.0.1:11434` 或 `http://localhost:11434`，扩展的 CSP 也只放行这两个地址，填别的地址会被拒绝。
+Pick one of three in the settings: **Local BM25 memory retrieval only** uses layer 1; **BM25 + Chrome Built-in AI (auto)** uses the first two; **Enable local loopback Ollama (127.0.0.1)** uses all three. A layer is used only when the one before it is not enough. Ollama must be `http://127.0.0.1:11434` or `http://localhost:11434`, the only two addresses the extension's CSP allows; any other address is refused.
 
-## 能做什么
+## What it does
 
-- **开放问题起草**：“你为什么想加入我们”这类问题，在侧边栏生成一份草稿供你修改，不会自动写进表单。
-- **按职位调整简历**：贴入职位描述，改写自我评价和经历要点。改写结果会经过“事实守卫”检查：草稿里出现简历没有的数字或年份，会被标出来，防止编造。
-- **面试准备**：根据经历生成 STAR（情境、任务、行动、结果）提纲。
+- **Drafting open questions.** For questions like "Why do you want to join us?", the side panel drafts an answer for you to edit. It is never written into the form on its own.
+- **Tailoring to a job ad.** Paste a job description to rewrite your self-introduction and experience bullets. Every rewrite goes through a fact guard: a number or year that is not in your resume is flagged, so nothing gets invented.
+- **Interview prep.** Builds STAR (situation, task, action, result) outlines from your experience.
 
-## 关掉它
+## Turning it off
 
-在设置里选「仅纯本地 BM25 记忆检索」，就不会调用任何模型。不开启 Ollama 时，扩展不会访问任何网络地址。
+Choose **Local BM25 memory retrieval only** in the settings and no model is called. With Ollama off, the extension makes no network requests at all.

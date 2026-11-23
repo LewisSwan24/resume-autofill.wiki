@@ -1,39 +1,39 @@
-# 常见问题
+**English** · [简体中文](常见问题)
 
-### 点了按钮，什么都没填？
+### I pressed the button and nothing was filled
 
-- 如果提示「这个页面没有可填写的内容」，多半是表单还没加载完：等输入框出现，或者刷新页面后再点一次。
-- 确认侧边栏里选的简历语言和页面一致（中文网申用中文简历）。
-- 表单在 iframe 里也没关系，扩展会扫描所有框架；但浏览器禁止扩展访问的页面（如 `chrome://` 页面、Chrome 网上应用店）填不了。
+- If it says "This page has nothing to fill", the form has usually not finished loading. Wait until its inputs appear, or reload the page, and press again.
+- Check that the resume chosen in the side panel matches the page's language (a Chinese application wants your Chinese resume).
+- A form inside an iframe is fine: every frame is scanned. Pages that Chrome closes to extensions (such as `chrome://` pages and the Chrome Web Store) cannot be filled.
 
-### 为什么有些字段是黄色的，没有填？
+### Why are some fields yellow and empty?
 
-有几个候选答案分不出高下，或者下拉列表里没有和简历对应的选项，或者框里已经有你自己的答案。扩展宁可留空让你确认，也不填一个可能错的值。在侧边栏可以直接选候选或修改。见 [填写报告](Fill-Report)。
+Several candidates scored the same, or the list had no option matching your resume, or the box already held your own answer. It would rather leave the field to you than fill in a value that may be wrong. You can pick a candidate or edit it in the side panel. See [Fill Report](Fill-Report).
 
-### 以前填过的答案会被覆盖吗？
+### Will it overwrite answers I gave before?
 
-不会。你自己填过的文本、日期和下拉答案会保留；只有网站自动带出的姓名、联系方式、所在地会按简历更新。
+No. Text, dates and list answers you gave yourself are kept. Only your name, contact details and location, which the site brings in by itself, are updated from the resume.
 
-### 学校名称填不上？
+### The school name will not fill
 
-很多校招网站的学校是一个搜索框，要从网站的服务器搜出来再选。扩展会输入学校名并等待结果；网络慢或者学校名写法和网站不同时可能选不中。可以在简历里用学校的全称再试。
+Many campus sites take the school from a search box that asks the site's own server. The extension types the school's name and waits for the results; on a slow connection, or when the site spells the school differently, it may not find a match. Try the school's full official name in your resume.
 
-### 会不会帮我点提交？
+### Will it press Submit for me?
 
-不会。哪怕用“自动前进到最后一页”，也只按“下一步”，到最后一页就停下。有些网站按“下一步”时会保存草稿，这一点请留意。
+No. Even **Advance to the last page** presses only Next and stops at the last page. Some sites save a draft when Next is pressed, so keep that in mind.
 
-### 身份证号为什么没填？
+### Why was my ID number not filled?
 
-默认只提醒，不填写。到设置里把「敏感字段」改成「直接填」即可。
+By default it only reminds you. Set **Sensitive fields** to **Fill them** in the settings.
 
-### 我的资料会上传吗？
+### Is my data uploaded anywhere?
 
-不会。没有服务器，也没有统计。详见 [隐私与安全](Privacy-and-Security)。
+No. There is no server and no analytics. See [Privacy and Security](Privacy-and-Security).
 
-### 手机上怎么用？
+### How do I use it on my phone?
 
-装安卓应用，在应用内的浏览器里打开网申链接填写；微信小程序之类进不去的地方，用简历输入法。见 [安卓应用](Android-App)。
+Install the Android app and open application links in its browser. Where the browser cannot go, such as WeChat mini programs, use the resume keyboard. See [Android App](Android-App).
 
-### 某个网站填得不好，怎么反馈？
+### A site fills badly. How do I report it?
 
-在 GitHub 提 issue，写明网站地址、哪些字段有问题、你看到的结果。**不要贴你的简历内容或截图里的个人信息。**
+Open an issue on GitHub with the site's address, which fields went wrong and what you saw. **Do not paste your resume or screenshots showing your personal details.**

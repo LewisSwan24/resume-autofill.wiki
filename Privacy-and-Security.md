@@ -1,51 +1,51 @@
-# 隐私与安全
+**English** · [简体中文](隐私与安全)
 
-## 数据存在哪里
+## Where your data is kept
 
-| 位置 | 内容 | 保护 |
+| Place | What | Protection |
 |---|---|---|
-| 扩展：`chrome.storage.local` | 简历、设置 | 只在这台电脑的这个 Chrome 配置里 |
-| 扩展：IndexedDB | 附件文件 | 同上 |
-| 扩展：加密保险库（可选） | 简历和设置 | 你设的密码，PBKDF2-SHA256 派生密钥，AES-GCM 加密 |
-| 安卓：私有存储 | 简历、附件、记录、应用状态 | Android Keystore 里的密钥做 AES-256-GCM 加密；不进云备份和设备迁移；“全部删除”连密钥一起删 |
+| Extension: `chrome.storage.local` | Resumes, settings | Only in this Chrome profile on this computer |
+| Extension: IndexedDB | Attachment files | Same |
+| Extension: encrypted vault (optional) | Resumes and settings | Your password, a PBKDF2-SHA256 derived key, AES-GCM |
+| Android: private storage | Resumes, files, tracker, app state | AES-256-GCM under an Android Keystore key; left out of cloud backup and device transfer; "Delete all" removes the key too |
 
-## 网络
+## Network
 
-- 扩展页面的 CSP：`connect-src 'self' http://127.0.0.1:11434 http://localhost:11434; form-action 'none'; frame-src 'none'`。唯一能访问的外部地址是你本机的 Ollama，且要你自己在设置里开启。
-- pdf.js 的 worker 和字体表、界面字体都打包在扩展里，不从网上加载。
-- 没有统计、没有错误上报、没有更新检查。
-- 设备间同步走局域网 WebRTC 直连（`iceServers: []`，不用 STUN/TURN 中转），传送的数据先加密。
+- Extension pages run under this CSP: `connect-src 'self' http://127.0.0.1:11434 http://localhost:11434; form-action 'none'; frame-src 'none'`. The only outside address they may reach is an Ollama on your own machine, and only after you switch it on.
+- pdf.js's worker and character maps, and the interface fonts, are bundled with the extension; nothing loads from the web.
+- No analytics, no error reporting, no update checks.
+- Device-to-device sync is a direct WebRTC link on your local network (`iceServers: []`, so no STUN or TURN relay), and the data is encrypted before it is sent.
 
-安卓应用只在打开你访问的网页时联网。
+The Android app goes online only to load the pages you open in its browser.
 
-## 数据怎么交给网页
+## How data reaches a page
 
-1. 后台先让每个框架报告**认出了哪些字段**，这一步不发送任何简历内容。
-2. 每个框架只收到自己那些字段的值。文件只发给真有上传框的框架。
-3. 内容脚本运行在 Chrome 的隔离环境（ISOLATED world）里，只通过 `chrome.runtime` 和后台通信。简历数据从不经过 `window.postMessage`，WXT 的内容脚本启动广播也关掉了。
+1. The background first asks each frame **which fields it recognised**. No resume content is sent in this step.
+2. Each frame receives only the values for its own fields. Files go only to frames that actually have an upload box.
+3. Content scripts run in Chrome's isolated world and talk to the background only over `chrome.runtime`. Resume data never crosses `window.postMessage`, and WXT's content-script startup broadcast is turned off.
 
-安卓应用里，页面要你点了“填写”才收到资料；页面中嵌入的其他网站的表单，要你按网站名字同意后才收到。
+In the Android app, a page receives your data only after you tap fill, and a form embedded from another site only after you approve that site by name.
 
-## 扩展权限
+## Extension permissions
 
-| 权限 | 用途 |
+| Permission | Why |
 |---|---|
-| `storage`、`unlimitedStorage` | 存简历、设置和附件 |
-| `sidePanel` | 侧边栏报告和简历切换（Chrome 114+） |
-| `webNavigation` | 列出当前标签页的框架，按框架分发数据。不申请 `tabs` 权限 |
-| `<all_urls>` | 在各个招聘网站上识别和填写表单 |
+| `storage`, `unlimitedStorage` | Keep resumes, settings and attachments |
+| `sidePanel` | The side panel report and resume switcher (Chrome 114+) |
+| `webNavigation` | List the frames in the current tab so data goes out frame by frame. The `tabs` permission is not requested |
+| `<all_urls>` | Recognise and fill forms on any recruitment site |
 
-## 简历输入法
+## The resume keyboard
 
-- 只读取一份精简的简历副本：没有附件，也没有证件号码。
-- 在密码框、锁屏和标记为“不学习”的输入框里不显示简历内容。
-- 不记录任何输入。
-- 单元测试会检查输入法的字节码：一旦引用网络、广播、服务或 Intent 相关的类，测试就失败。
+- Reads only a slim copy of the resume: no attachments and no identity numbers.
+- Shows no resume content in password boxes, on the lock screen, or in fields marked not to learn.
+- Records nothing you type.
+- A unit test inspects the keyboard's bytecode and fails if it refers to any network, broadcast, service or intent class.
 
-## 剪贴板（安卓）
+## Clipboard (Android)
 
-只有你把应用切到前台时，才会看一眼剪贴板里有没有链接。应用只记最后一次剪贴的时间和你忽略过的链接的短指纹，从不保存复制的内容。
+The app looks for a link on the clipboard only when you bring it to the front. It keeps only the time of the last clip and short fingerprints of the links you dismissed, never the copied text.
 
-## 发现安全问题？
+## Found a security problem?
 
-请不要在公开 issue 里贴出可利用的细节。先在 GitHub 上私下联系仓库作者。
+Please do not post exploitable details in a public issue. Contact the repository owner privately on GitHub first.

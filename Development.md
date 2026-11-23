@@ -1,76 +1,76 @@
-# 开发
+**English** · [简体中文](开发)
 
-## 常用命令
+## Commands
 
-| 命令 | 作用 |
+| Command | What it does |
 |---|---|
-| `pnpm dev` | WXT 开发模式 |
-| `pnpm build` | 构建扩展到 `.output/chrome-mv3` |
-| `pnpm zip` | 打包扩展 |
-| `pnpm typecheck` | `wxt prepare`，再对扩展和测试站跑 `tsc --noEmit` |
-| `pnpm test` / `pnpm test:watch` | 单元测试（Vitest + jsdom） |
-| `pnpm harness:build` | 构建页面内的驱动测试工具 |
-| `pnpm test:drivers` | Playwright 驱动测试和整页准确率测试 |
-| `pnpm e2e` / `pnpm e2e:headed` | 在测试站上跑端到端，无头 / 有界面 |
-| `pnpm visual` | 明暗两套界面截图测试 |
-| `pnpm fixtures:dev` / `fixtures:build` / `fixtures:preview` | 测试站的开发、构建、预览（端口 4173） |
-| `pnpm capture` | 录制真实网申页面 |
-| `pnpm test:captured` | 回放录制的页面并打分 |
-| `pnpm accuracy:table` | 生成各平台的准确率表 |
-| `pnpm live-check` | 在真实页面上做一次受保护的检查 |
+| `pnpm dev` | WXT development mode |
+| `pnpm build` | Builds the extension to `.output/chrome-mv3` |
+| `pnpm zip` | Packages the extension |
+| `pnpm typecheck` | `wxt prepare`, then `tsc --noEmit` for the extension and the test sites |
+| `pnpm test` / `pnpm test:watch` | Unit tests (Vitest + jsdom) |
+| `pnpm harness:build` | Builds the in-page driver test harness |
+| `pnpm test:drivers` | Playwright driver tests and whole-page accuracy tests |
+| `pnpm e2e` / `pnpm e2e:headed` | End-to-end runs on the test sites, headless / with a window |
+| `pnpm visual` | Light and dark screenshot tests of the interface |
+| `pnpm fixtures:dev` / `fixtures:build` / `fixtures:preview` | The test sites: dev server, build, preview on port 4173 |
+| `pnpm capture` | Records a real application page |
+| `pnpm test:captured` | Replays recorded pages and scores them |
+| `pnpm accuracy:table` | Writes the per-platform accuracy table |
+| `pnpm live-check` | One guarded run on a live page |
 
-## 测试分几层
+## Test layers
 
-| 层 | 位置 | 测什么 |
+| Layer | Where | What |
 |---|---|---|
-| 单元 | `tests/unit/` | 词典、识别、规划、驱动逻辑、存储、界面组件 |
-| 驱动 | `tests/drivers/` | 在真实浏览器里操作各组件库的控件 |
-| 端到端 | `tests/e2e/` | 加载构建好的扩展，在三套测试站上完整填写 |
-| 回放 | `tests/captured/` | 录制的真实页面，逐字段打分 |
-| 截图 | `tests/visual/` | 设置页、侧边栏、悬浮按钮的明暗截图 |
+| Unit | `tests/unit/` | Dictionaries, classification, planning, driver logic, storage, interface components |
+| Drivers | `tests/drivers/` | Each UI library's controls, driven in a real browser |
+| End to end | `tests/e2e/` | The built extension filling all three test sites |
+| Replay | `tests/captured/` | Recorded real pages, scored field by field |
+| Screenshots | `tests/visual/` | Options page, side panel and floating button, light and dark |
 
-改引擎时，先写一个会因为缺少这个行为而失败的测试，再改代码。
+When you change the engine, first write a test that fails because the behaviour is missing, then change the code.
 
-## 录制和回放
+## Recording and replay
 
-真实网站不能每次都去访问，所以把页面录下来离线回放。
+Real sites cannot be visited on every run, so pages are recorded once and replayed offline.
 
 ```powershell
-# 公开页面，无头录制
-pnpm capture --ats greenhouse --name sample-a --url <网址>
-# 要登录的页面：打开窗口，等你手动登录
-pnpm capture --ats workday --name step-1 --url <网址> --login
-# 用手机的样子录
-pnpm capture --ats moka --name phone-a --url <网址> --device mobile --locale zh-CN --login
+# A public page, recorded headless
+pnpm capture --ats greenhouse --name sample-a --url <url>
+# A page behind a login: opens a window and waits while you sign in
+pnpm capture --ats workday --name step-1 --url <url> --login
+# Recorded as a phone
+pnpm capture --ats moka --name phone-a --url <url> --device mobile --locale zh-CN --login
 ```
 
-录制**只加载页面**，不填写、不点击，并会抹掉手机号、证件号和简历内容。录下的文件放在 `fixtures/captured/<平台>/<样本>/`，包括页面的 HAR 和一份 `expected.json`：
+Recording **only loads the page**: no filling, no clicking, and phone numbers, identity numbers and resume values are scrubbed out. A recording lives in `fixtures/captured/<platform>/<sample>/`, with the page's HAR and an `expected.json`:
 
-| 键 | 含义 |
+| Key | Meaning |
 |---|---|
-| `fields` | 每个应该填的字段：选择器、期望值、字段键 |
-| `__leaveEmpty` | 应该保持原样的字段（比如申请人自己的答案、隐私勾选框） |
-| `__knownGaps` | 已知填不了的字段和原因（比如需要真实网站的搜索服务） |
-| `__review` | 应该报告为待确认的字段 |
-| `__pageOwn` | 页面自己的输入框（比如搜索框），不算答案 |
+| `fields` | Every field that should be filled: selector, expected value, field key |
+| `__leaveEmpty` | Fields that must stay as they are (the applicant's own answers, consent boxes) |
+| `__knownGaps` | Fields known not to fill, with the reason (for example, a search that needs the live site) |
+| `__review` | Fields that should be reported as needing review |
+| `__pageOwn` | The page's own inputs, such as a search box, which are not answers |
 
-`pnpm test:captured` 回放每个样本，用示例简历填写，再和 `expected.json` 逐项对比。**只要有一个字段填错，测试就失败**（`__wrongGuessesMax` 默认为 0）。
+`pnpm test:captured` replays each sample, fills it with the sample resume and compares the page with `expected.json`. **A single wrong fill fails the run** (`__wrongGuessesMax` defaults to 0).
 
-`fixtures/captured/` 整个被 `.gitignore` 排除：录的是别人网站的页面，不能放进公开仓库。期望值也只用虚构的示例简历，不用任何真人的资料。
+`fixtures/captured/` is excluded by `.gitignore` as a whole: these are pages from other people's sites and do not belong in a public repository. Expectations use only the fictional sample resumes, never a real person's details.
 
-## 实网检查
+## Live check
 
 ```powershell
-pnpm live-check --url <网址> [--locale en-AU] [--advance]
+pnpm live-check --url <url> [--locale en-AU] [--advance]
 ```
 
-用构建好的扩展和虚构简历在真实页面上跑一次，**所有写入请求都被拦下**。这是在访问别人的网站，偶尔用一次即可。`--advance` 会再点“自动前进到最后一页”，报告停在哪里。
+Runs the built extension with the fictional resume on a real page, with **every write request blocked**. It is still a visit to someone's site, so use it rarely. `--advance` also presses **Advance to the last page** and reports where it stopped.
 
-## 持续集成
+## Continuous integration
 
-`.github/workflows/mobile-build.yml` 跑安卓原生单元测试（包括输入法不联网检查），并构建 R8 压缩后的 prod 版 APK 和 AAB。扩展本身的测试目前在本地跑。
+`.github/workflows/mobile-build.yml` runs the Android native unit tests (including the keyboard's no-network check) and builds the R8-shrunk prod APK and AAB. The extension's own tests run locally for now.
 
-## 提交
+## Commits
 
-- 提交说明写清楚改了什么行为，例如 `fix: read a Feishu phone date box that shows Invalid date as empty`。
-- 不提交任何真实的个人资料、录制文件或签名密钥。示例数据一律虚构。
+- Say what behaviour changed, for example `fix: read a Feishu phone date box that shows Invalid date as empty`.
+- Never commit real personal data, recordings or signing keys. Sample data is always fictional.

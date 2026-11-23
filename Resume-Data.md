@@ -1,46 +1,46 @@
-# 简历资料
+**English** · [简体中文](简历资料)
 
-## 19 个模块
+## The 19 modules
 
-| 类型 | 模块 |
+| Kind | Modules |
 |---|---|
-| 单项 | 基本信息（含籍贯、户口、生源地、现居地）、联系方式、工作许可、求职意向、紧急联系人、多元化信息、自我评价与爱好 |
-| 可重复 | 教育、工作、项目、校园经历、获奖、语言、证书、技能、家庭成员、推荐人、自定义问答 |
-| 文件 | 附件 |
+| Single | Basics (including native place, household registration, student origin and current location), contact, work rights, job intention, emergency contact, diversity, self-introduction and hobbies |
+| Repeatable | Education, work, projects, campus activities, awards, languages, certificates, skills, family, referees, custom answers |
+| Files | Attachments |
 
-日期用 `YYYY-MM` 或 `YYYY-MM-DD`，格式不对会就地提示。改动自动保存。
+Dates are `YYYY-MM` or `YYYY-MM-DD`; a wrong format is flagged in place. Changes save on their own.
 
-## 附件
+## Attachments
 
-四个附件位：**简历**、**证件照**、**成绩单**、**作品集**。文件存在 IndexedDB 里，每个最大 10 MB。
+Four slots: **resume**, **ID photo**, **transcript** and **portfolio**. Files are kept in IndexedDB, up to 10 MB each.
 
-填写时，附件只会发给页面上真有上传框的那个框架。上传框写着“作品集 / 作品附件 / Portfolio”的放作品集；同一个框同时写着“简历/作品集”时，只放简历。
+During a fill a file goes only to the frame that actually has an upload box. A box labelled 作品集, 作品附件 or Portfolio gets the portfolio; a box that asks for "resume/portfolio" in one gets the resume only.
 
-## 导入 PDF / Word
+## Importing a PDF or Word resume
 
-在设置页上传 `.pdf` 或 `.docx`（最大 10 MB）。解析完全在本机进行（PDF 用 pdf.js，Word 用 mammoth），每个识别出的值都和原文那一行并排显示。你可以存成新简历，也可以合并进已有的简历，合并前会显示差异。
+Upload a `.pdf` or `.docx` (up to 10 MB) on the options page. Parsing runs entirely on your machine (pdf.js for PDF, mammoth for Word), and every value it finds is shown next to the line it came from. Save it as a new resume, or merge it into an existing one after looking at the differences.
 
-## 中英文简历
+## Chinese and English resumes
 
-每份简历有自己的语言（`zh-CN` 或 `en-AU`），可以把一中一英两份配对。侧边栏、设置页顶部或悬浮按钮上的 `中 / EN` 一键切换简历和界面语言。
+Each resume has its own language (`zh-CN` or `en-AU`), and a Chinese and an English resume can be paired. The `中 / EN` switch, in the side panel, at the top of the options page or on the floating button, changes both the resume and the interface language at once.
 
-## 多版本简历
+## Resume variants
 
-同一个人可以有几份不同侧重的简历，比如技术岗和产品岗各一份：隐藏某些区块、调整顺序、突出某些技能。在侧边栏随时切换要用哪份。
+You can keep several resumes with a different emphasis, such as one for engineering roles and one for product roles: hide sections, reorder them, highlight certain skills. Switch between them in the side panel at any time.
 
-## 备份、保险库和同步
+## Backup, vault and sync
 
-| 功能 | 说明 |
+| Feature | What it does |
 |---|---|
-| JSON 导出 / 导入 | 导出所有简历和设置（不含附件）。导入会替换现有资料，事先确认。 |
-| 加密保险库 | 用你设的密码加密保存资料（PBKDF2-SHA256 派生密钥，AES-GCM 加密）。 |
-| 设备间同步 | 两台设备在同一个局域网里，扫码建立 WebRTC 直连，传送加密后的 `.raf` 数据，不经过中转服务器。也可以导出压缩包手动传。 |
+| JSON export / import | Exports every resume and the settings (not the attachments). Importing replaces what you have, after asking. |
+| Encrypted vault | Keeps your data encrypted under a password you choose (a PBKDF2-SHA256 derived key, AES-GCM). |
+| Device-to-device sync | Two devices on the same local network scan a QR code to open a direct WebRTC link and send encrypted `.raf` data, with no relay server. A zip export works for moving it by hand. |
 
-## 简历体检
+## Resume health check
 
-从五个方面给简历打分：联系方式是否完整、经历里有没有量化数据、动词是否多样、时间线是否连贯、技能和常见问答是否准备好。每一项都能直接跳到要改的地方。
+Scores the resume on five things: complete contact details, numbers in your experience, varied verbs, a consistent timeline, and skills and common answers ready to go. Each item links straight to what needs changing.
 
-## 模板和站点规则
+## Templates and site recipes
 
-- **模板**：自我介绍这类自由文本可以写成模板，用 `{{company}}`、`{{role}}`、`{{name}}`、`{{school}}`、`{{major}}` 占位，填写时按页面替换。也能导出 Word / HTML 简历。
-- **站点规则**：有些网站会问自己特有的问题，比如“你从哪里得知本次招聘”。在侧边栏点「点选学习字段」，再点页面上那个字段，就能记下一个固定答案，或者对应到简历的某一项。规则可以打包导出，包里带 SHA-256 校验，导入前会显示和本地规则的差异。
+- **Templates.** Free text such as a self-introduction can be a template with `{{company}}`, `{{role}}`, `{{name}}`, `{{school}}` and `{{major}}` placeholders, filled in per page. Resumes can also be exported as Word or HTML.
+- **Site recipes.** Some sites ask questions of their own, such as "How did you hear about us?". Press **Pick field** in the side panel, then click that field on the page, to record a fixed answer or map it to an item of your resume. Recipes can be exported as a pack carrying a SHA-256 checksum, and importing a pack shows how it differs from your own recipes first.

@@ -1,50 +1,50 @@
-# 填写报告
+**English** · [简体中文](填写报告)
 
-每次填写后，你会在三个地方看到结果：页面上的**边框**、按钮旁的**摘要卡片**、侧边栏里的**完整报告**。
+After each fill you see the result in three places: **outlines** on the page, the **summary card** beside the button, and the full **report** in the side panel.
 
-## 边框颜色
+## Outline colours
 
-| 边框 | 含义 |
+| Outline | Meaning |
 |---|---|
-| 绿色 2px 实线 | 已填写 |
-| 黄色 2px 虚线 | 待确认，没有写入或保留了原答案 |
-| 红色 3px 实线 | 没识别出来，或者填写失败 |
-| 无边框 | 简历里没有这项，或者是故意不碰的字段 |
+| Green, 2px solid | Filled |
+| Yellow, 2px dashed | Needs review: not written, or your own earlier answer kept |
+| Red, 3px solid | Not recognised, or the fill failed |
+| None | Nothing in your resume for it, or a field left alone on purpose |
 
-## 七种结果
+## The seven outcomes
 
-| 结果 | 什么情况 | 你要做什么 |
+| Outcome | When | What to do |
 |---|---|---|
-| 已填写 `filled` | 写入成功，并且读回来核对过 | 扫一眼就行 |
-| 待确认 `needs_review` | 有几个候选答案分不出高下，或者框里已经有你自己的答案 | 在侧边栏选一个候选，或者自己改 |
-| 无匹配选项 `no_option` | 简历里有值，但下拉列表里没有对应的选项 | 自己选一个最接近的 |
-| 未识别 `unmatched` | 看不出这个字段在问什么 | 自己填 |
-| 填写失败 `action_failed` | 认出来了，但写不进去（比如控件不响应） | 自己填，必要时反馈 |
-| 简历无此项 `no_data` | 字段认出来了，简历里没有 | 摘要卡片的“补充到资料”会直接打开对应的编辑框 |
-| 页面无控件 `no_control` | 简历里有，但页面上没有能填的地方 | 通常不用管 |
+| Filled `filled` | Written, then read back from the page and checked | A quick look is enough |
+| Needs review `needs_review` | Several candidates score the same, or the box already holds your own answer | Pick a candidate in the side panel, or edit it |
+| No option `no_option` | Your resume has a value, but the list has no matching option | Choose the closest one yourself |
+| Unmatched `unmatched` | It cannot tell what the field asks | Fill it yourself |
+| Failed `action_failed` | Recognised, but the control would not take the value | Fill it yourself, and report it if it keeps happening |
+| No data `no_data` | Recognised, but your resume has nothing for it | **Add them to your profile** on the summary card opens that exact input in the editor |
+| No control `no_control` | Your resume has it, but the page has nowhere to put it | Usually nothing |
 
-## 已经有答案的框
+## Boxes that already hold an answer
 
-有些网站（比如飞书）会带出你上次投递时填的内容。规则是：
+Some sites, Feishu for one, open the form already filled in with what you sent last time. The rules:
 
-- **你自己的答案保留。** 文本框、日期框和组件库下拉列表里已有的答案，一律不覆盖。和简历不一样时，报告里标成待确认，简历的值放在旁边。
-- **网站自己带出来的资料照盖。** 姓名、联系方式、所在地这类账号资料，以简历为准。
-- 原生 `<select>` 总是显示第一个选项，看不出是不是你选的，所以照常填写。
+- **Your own answers stay.** An answer already in a text box, a date box or a UI library's list is never overwritten. If it differs from the resume, the report marks it for review with the resume's value beside it.
+- **What the site brought in by itself is replaced.** Account details such as your name, contact details and current location follow the resume.
+- A plain `<select>` always shows its first option, so there is no telling whether you chose it. Those are filled as usual.
 
-## 不会碰的字段
+## Fields it never touches
 
-验证码、隐私协议和条款勾选框、内推码和员工号、防机器人陷阱字段，一律不填。
+Captchas, privacy and terms checkboxes, referral codes and employee numbers, and bot-trap fields are always left alone.
 
-**证件号码**（身份证、护照、港澳台通行证）默认也不填，报告里会提醒你自己输入。在设置里把「敏感字段」改成「直接填」后才会写入，报告里仍会标明这是敏感字段。
+**Identity numbers** (ID card, passport, Hong Kong, Macau and Taiwan permits) are left empty by default too, and the report reminds you to type them. Set **Sensitive fields** to **Fill them** in the settings to have them written; the report still marks them as sensitive.
 
-## 填写前预览
+## Preview before filling
 
-在设置里打开“填写前预览”后，点按钮不会直接写入，而是先在侧边栏列出准备填的值。你可以取消勾选某些字段、改写文本，再确认填写。
+With **Preview before fill** on in the settings, pressing the button writes nothing yet. The side panel lists the values it is about to fill; untick fields or change text, then confirm.
 
-## 多页表单
+## Multi-page forms
 
-分成好几步的网申（比如 Workday），可以点「自动前进到最后一页」。扩展会点页面自己的“下一步”，每一步填好再继续，遇到需要你处理的地方会停下。**提交按钮从来不点**，最后一页留给你自己逐页核对、自己提交。注意有些网站按「下一步」时会先保存草稿。
+For applications split over several steps (Workday, for example), press **Advance to the last page**. The extension presses the page's own Next button, fills each step and carries on, and stops wherever you are needed. **It never presses a submit button**: the last page is yours to check, page by page, and submit. Some sites save a draft when Next is pressed, so keep that in mind.
 
-## 经历卡片
+## Entry cards
 
-简历里有三段实习、页面上只有一张卡片时，它会点该区块的“添加”按钮补出卡片，再逐张填写。页面上已有的卡片如果和简历里某一段对得上，就不会再加一张重复的。
+If your resume has three internships and the page shows one card, it presses that section's add button until there are enough cards, then fills them one by one. A card already on the page that matches one of your entries is not added again.

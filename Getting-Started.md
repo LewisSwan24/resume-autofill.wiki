@@ -1,52 +1,52 @@
-# 安装与上手
+**English** · [简体中文](安装与上手)
 
-## 需要什么
+## What you need
 
-- Node.js 22 或更新版本，以及 pnpm
-- Chrome 114 或更新版本（侧边栏需要）
+- Node.js 22 or later, and pnpm
+- Chrome 114 or later (for the side panel)
 
-## 构建并加载扩展
+## Build and load the extension
 
 ```powershell
 git clone https://github.com/LewisSwan24/resume-autofill.git
 cd resume-autofill
 pnpm i
-pnpm build          # 输出到 .output/chrome-mv3
+pnpm build          # output in .output/chrome-mv3
 ```
 
-1. 打开 `chrome://extensions`，开启右上角的 **开发者模式**。
-2. 点 **加载已解压的扩展程序**，选择 `.output/chrome-mv3` 文件夹。
-3. 以后每次重新 `pnpm build`，在扩展卡片上点刷新图标即可更新。
+1. Open `chrome://extensions` and turn on **Developer mode** at the top right.
+2. Click **Load unpacked** and choose the `.output/chrome-mv3` folder.
+3. After each new `pnpm build`, press the reload icon on the extension's card.
 
-第一次安装会打开欢迎页，并预置两份**虚构的**示例简历：一份中文（`zh-CN`），一份英文（`en-AU`）。这两份只是演示用的，请换成你自己的。
+On first install the welcome page opens with two **fictional** sample resumes, one Chinese (`zh-CN`) and one English (`en-AU`). They are only for trying it out; replace them with your own.
 
-## 填进你自己的简历
+## Add your own resume
 
-从扩展图标、侧边栏或摘要卡片打开**设置页**：
+Open the **options page** from the extension icon, the side panel or the summary card:
 
-- 直接在 19 个模块里填写，改动会自动保存；
-- 或者导入一份 PDF / Word 简历，逐项核对后保存（见 [简历资料](Resume-Data)）；
-- 在“附件”里放好简历 PDF、证件照、成绩单和作品集文件。
+- fill in the 19 modules directly (changes save on their own);
+- or import a PDF or Word resume and check each value before saving (see [Resume Data](Resume-Data));
+- put your resume PDF, ID photo, transcript and portfolio file under **Attachments**.
 
-## 填第一张表
+## Fill your first form
 
-1. 打开一个网申页面。
-2. 点工具栏图标打开侧边栏，选好要用的简历（`中 / EN` 开关可以切换中英文简历）。
-3. 点页面右下角的悬浮按钮。按钮可以拖动，每个网站都会记住按钮的位置；也可以用 `Alt` + 方向键移动。
-4. 看页面上的边框和摘要卡片，把黄色、红色的字段处理一下（见 [填写报告](Fill-Report)）。
-5. 自己检查一遍，再自己点提交。
+1. Open an application page.
+2. Open the side panel from the toolbar icon and pick the resume to use. The `中 / EN` switch flips between your Chinese and English resumes.
+3. Press the floating button at the bottom right. You can drag it, each site remembers where you put it, and `Alt` + arrow keys move it too.
+4. Check the outlines on the page and the summary card, and deal with the yellow and red fields (see [Fill Report](Fill-Report)).
+5. Look the form over yourself, then submit it yourself.
 
-## 先在测试页上试
+## Try it on the test pages first
 
-仓库自带三套测试页，覆盖原生 HTML、Ant Design 和 Element Plus：
+The repository ships three test sites, for native HTML, Ant Design and Element Plus:
 
 ```powershell
 pnpm fixtures:build
-pnpm fixtures:preview     # 固定端口 4173
+pnpm fixtures:preview     # fixed port 4173
 ```
 
-| 页面 | 地址 | 对应示例简历 |
+| Page | Address | Sample resume |
 |---|---|---|
-| 原生 HTML（英文） | <http://localhost:4173/native/>（内嵌 iframe） | 英文示例简历 |
-| Ant Design（中文） | <http://localhost:4173/antd/> | 中文示例简历 |
-| Element Plus（中文） | <http://localhost:4173/element/> | 中文示例简历 |
+| Native HTML (English) | <http://localhost:4173/native/> (with an iframe) | English sample |
+| Ant Design (Chinese) | <http://localhost:4173/antd/> | Chinese sample |
+| Element Plus (Chinese) | <http://localhost:4173/element/> | Chinese sample |

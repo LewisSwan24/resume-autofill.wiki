@@ -1,45 +1,45 @@
-# 支持的网站
+**English** · [简体中文](支持的网站)
 
-## 国内校招平台
+## Chinese campus-recruitment portals
 
-| 平台 | 电脑 | 手机 | 说明 |
+| Platform | Desktop | Phone | Notes |
 |---|---|---|---|
-| **Moka** | 支持 | 支持 | 逐条填写经历；页面已有的经历不重复添加；学校、专业搜索；多步表单 |
-| **飞书招聘**（atsx 一代） | 支持 | 支持 | 下拉列表、地点树、学校搜索、起止月份、手机上的年月滚轮 |
-| **飞书招聘**（ud__ / formily 一代） | 支持 | 支持 | 带出上次投递内容的表单；期望工作地点的国家、城市两级地点树 |
-| **北森** | 支持 | — | 北森 Phoenix 组件 |
-| 字节跳动、牛客、腾讯 | 支持 | — | 企业自建站 |
+| **Moka** | Yes | Yes | Fills entries one at a time, skips entries the page already holds, school and major searches, multi-step forms |
+| **Feishu Recruiting** (atsx generation) | Yes | Yes | Lists, place trees, school search, start and end months, the phone's year and month wheels |
+| **Feishu Recruiting** (ud__ / formily generation) | Yes | Yes | Forms that open with your last application filled in; the two-level country and city tree for preferred locations |
+| **Beisen** | Yes | — | Beisen Phoenix widgets |
+| ByteDance, Nowcoder, Tencent | Yes | — | Company-run sites |
 
-## 海外招聘系统
+## International applicant tracking systems
 
-| 系统 | 方式 |
+| System | How |
 |---|---|
-| **Workday** | 专用适配器和驱动，支持多步表单 |
-| **Greenhouse**、**Lever**、**Workable** | 专用适配器（Workable 支持多段教育和工作经历） |
-| **Ashby**、**Rippling** | 专用适配器 |
-| PageUp、SmartRecruiters、SuccessFactors | 专用适配器，还没有录制样本验证 |
-| Breezy、Gem、Manatal、Pinpoint、Recruitee、Teamtailor、Zoho | 通用引擎，有录制样本验证 |
+| **Workday** | Its own adapter and drivers, including multi-step forms |
+| **Greenhouse**, **Lever**, **Workable** | Their own adapters (Workable takes several education and work entries) |
+| **Ashby**, **Rippling** | Their own adapters |
+| PageUp, SmartRecruiters, SuccessFactors | Their own adapters, not yet checked against a recorded page |
+| Breezy, Gem, Manatal, Pinpoint, Recruitee, Teamtailor, Zoho | The general engine, checked against recorded pages |
 
-## 组件库
+## UI libraries
 
-不认识的网站也能填，只要页面用的是这些常见控件：
+A site that is not listed still works when it is built from common controls:
 
-- 原生 HTML：文本、下拉、单选多选、日期、文件、富文本
-- Ant Design：Select、DatePicker
-- Element Plus：Select、Date、Cascader、Upload
+- Native HTML: text, select, radio and checkbox, date, file, rich text
+- Ant Design: Select, DatePicker
+- Element Plus: Select, Date, Cascader, Upload
 - `react-select`
-- ARIA 规范的下拉框、搜索框和“是 / 否”按钮组
-- 开放的 Shadow DOM 和多层 iframe
+- ARIA comboboxes, search boxes and Yes/No button groups
+- Open Shadow DOM and nested iframes
 
-## “验证过”是什么意思
+## What "checked against a recorded page" means
 
-上面写着有录制样本的网站，都录下了真实的网申页面。这些页面在本机离线回放、逐字段打分；每个字段该填什么、哪些该留空，都事先写好。目标是**填错为零**，宁可留空。
+Each site marked that way has real application pages recorded and replayed offline on the developer's machine, then scored field by field. What every field should hold, and which ones should stay empty, is written down beforehand. The target is **zero wrong fills**: an empty field is better than a wrong one.
 
-录制文件和期望值只存在开发者本机，不进仓库，因为里面是别人网站的页面。方法见 [开发](Development)。
+The recordings and their expectations stay on the developer's machine and are not in the repository, because they are pages from other people's sites. See [Development](Development) for how it works.
 
-## 网站没列出来？
+## Your site is not listed?
 
-先试一下。通用引擎能处理大部分表单。填不好的字段会标红或标黄，你可以：
+Try it. The general engine handles most forms. Fields it cannot fill are marked red or yellow, and you can:
 
-1. 用侧边栏的「点选学习字段」记录这个网站的特殊问题（见 [简历资料](Resume-Data#模板和站点规则)）；
-2. 或者在 GitHub 提一个 issue，写明网站和哪些字段没填好。**不要贴你的个人资料。**
+1. record the site's own questions with **Pick field** in the side panel (see [Resume Data](Resume-Data#templates-and-site-recipes));
+2. or open an issue on GitHub naming the site and the fields that went wrong. **Do not paste your personal details.**
