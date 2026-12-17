@@ -1,3 +1,5 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-faq-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-faq-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-faq-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-faq-light.webp" width="880" alt="FAQ. When something goes wrong."></picture>
+
 **English** · [简体中文](常见问题)
 
 ### I pressed the button and nothing was filled
@@ -33,6 +35,10 @@ No. There is no server and no analytics. See [Privacy and Security](Privacy-and-
 ### How do I use it on my phone?
 
 Install the Android app and open application links in its browser. Where the browser cannot go, such as WeChat mini programs, use the resume keyboard. See [Android App](Android-App).
+
+### The new Android version won't install
+
+The next version has a permanent signature, so Android won't put it over an app from 0.4.0 or earlier. Export your resumes, uninstall the old app, install the new one and import them. See [Android App](Android-App#moving-to-the-next-version).
 
 ### A site fills badly. How do I report it?
 

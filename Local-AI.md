@@ -1,3 +1,5 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-ai-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-ai-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-ai-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-ai-light.webp" width="880" alt="Local AI. Optional writing help that stays on your computer."></picture>
+
 **English** · [简体中文](本机AI)
 
 The AI features are **all optional** and off the critical path. Recognising and filling fields uses no model at all: it runs on dictionaries, rules and site adapters.
@@ -20,4 +22,4 @@ Pick one of three in the settings: **Local BM25 memory retrieval only** uses lay
 
 ## Turning it off
 
-Choose **Local BM25 memory retrieval only** in the settings and no model is called. With Ollama off, the extension makes no network requests at all.
+Choose **Local BM25 memory retrieval only** in the settings and no model is called. With Ollama off, the extension contacts no address on the internet or on your computer. The one connection left is a sync you start yourself, straight to your other device.

@@ -1,23 +1,28 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/hero-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/hero-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/hero-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/hero-light.webp" width="880" alt="Resume Autofill. Fills a job application from your own resume. If it isn&#x27;t sure about a box, it leaves the box for you. A small form shows it: school and graduation are filled, the preferred city has two close matches for you to choose from, and the terms are left to you. Chrome extension and Android app; your resume stays on your device."></picture>
+
 **English** · [简体中文](首页)
 
-**Resume Autofill** fills job application forms from your own resume in one click. The Chrome extension and the Android app share one fill engine, and your data stays on your own device: no server, no account.
+Resume Autofill is a Chrome extension and an Android app. Both use the same engine to fill job applications from the resume you keep in them. This wiki covers how to use it and how it works.
 
-## Start here
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/Getting-Started"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-start-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-start-light.webp" width="430" alt="Getting started. Install it and fill your first form."></picture></a>
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/Fill-Report"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-report-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-report-light.webp" width="430" alt="Fill report. What each outline and result means."></picture></a>
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/Resume-Data"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-resume-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-resume-light.webp" width="430" alt="Resume data. What a resume can hold, and how to bring one in."></picture></a>
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/Supported-Sites"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-sites-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-sites-light.webp" width="430" alt="Supported sites. Where it works, and how that was checked."></picture></a>
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/Android-App"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-android-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-android-light.webp" width="430" alt="Android app. A browser that fills, and a keyboard for everywhere else."></picture></a>
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/Local-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-ai-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-ai-light.webp" width="430" alt="Local AI. Optional writing help that stays on your computer."></picture></a>
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/Privacy-and-Security"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-privacy-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-privacy-light.webp" width="430" alt="Privacy and security. Where your data is, and who gets to see it."></picture></a>
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/Architecture"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-architecture-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-architecture-light.webp" width="430" alt="Architecture. How the code is put together."></picture></a>
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/Development"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-development-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-development-light.webp" width="430" alt="Development. Run it, test it, record a page."></picture></a>
+<a href="https://github.com/LewisSwan24/resume-autofill/wiki/FAQ"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-faq-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/card-faq-light.webp" width="430" alt="FAQ. When something goes wrong."></picture></a>
 
-| I want to… | Read |
-|---|---|
-| Install the extension and fill my first form | [Getting Started](Getting-Started) |
-| Understand the outlines and the fill report | [Fill Report](Fill-Report) |
-| Edit my resume, import a PDF, manage files | [Resume Data](Resume-Data) |
-| Know which sites work | [Supported Sites](Supported-Sites) |
-| Use it on my phone | [Android App](Android-App) |
-| Get help writing answers with AI | [Local AI](Local-AI) |
-| Know where my data is kept | [Privacy and Security](Privacy-and-Security) |
-| Read or change the code | [Architecture](Architecture) · [Development](Development) |
-| Fix a problem | [FAQ](FAQ) |
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/rules-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/rules-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/rules-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/rules-light.webp" width="880" alt="Three things it won&#x27;t do. It won&#x27;t guess: if two answers fit equally well, the box stays empty and it tells you. It won&#x27;t submit for you: it presses Next and stops before the last button. It won&#x27;t send your resume anywhere: there is no server and no account, and a page gets only the values its own boxes ask for."></picture>
 
-## Three rules
+## Versions
 
-1. **Your data never leaves your device.** Neither the extension nor the app talks to a server. The optional AI uses only Chrome's built-in model or an Ollama running on your own machine.
-2. **No guessing.** A field it is not sure about stays empty and is marked yellow for you to confirm. It never fills in an answer that is merely close.
-3. **It never submits for you.** It can fill a multi-page form page by page, but it always stops before the final submit. Terms, consent boxes and captchas are left to you.
+The newest release is [0.4.0](https://github.com/LewisSwan24/resume-autofill/releases/latest), from 28 November 2026. The next one is 0.5.0. Where these pages say "next version", the change is already in the code and comes with 0.5.0:
+
+- Compact resumes are read whole, and a newer file can update a resume you already have.
+- A resume can hold a salutation, a middle name, and a file for each work sample.
+- Questions about your salary range, visa sponsorship and whether you work at the company now are answered from the resume.
+- On the phone, a fill drafts long answers from your own templates. You can edit a draft, fill it in, and take it back.
+- The Android app gets its permanent signature. [How to move to it](Android-App#moving-to-the-next-version)

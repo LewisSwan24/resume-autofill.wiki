@@ -1,15 +1,14 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-report-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-report-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-report-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-report-light.webp" width="880" alt="Fill report. What each outline and result means."></picture>
+
 **English** · [简体中文](填写报告)
 
 After each fill you see the result in three places: **outlines** on the page, the **summary card** beside the button, and the full **report** in the side panel.
 
 ## Outline colours
 
-| Outline | Meaning |
-|---|---|
-| Green, 2px solid | Filled |
-| Yellow, 2px dashed | Needs review: not written, or your own earlier answer kept |
-| Red, 3px solid | Not recognised, or the fill failed |
-| None | Nothing in your resume for it, or a field left alone on purpose |
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/outlines-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/outlines-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/outlines-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/outlines-light.webp" width="880" alt="How to read the outlines. Green and solid: filled. Yellow and dashed: have a look, because it was left for you or your own answer was kept. Red and thick: it could not tell what the box asks, or the box refused the value. No outline: your resume has nothing for it, or it is left alone on purpose."></picture>
+
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/report-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/report-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/report-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/report-light.webp" width="880" alt="Every box gets an answer, or a reason. The side panel lists every box on the form. Pick one to jump to it, or change the answer right there. Filled means written and read back to check. Needs review means more than one answer fits. Not filled means left empty, with the reason beside it."></picture>
 
 ## The seven outcomes
 

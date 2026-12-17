@@ -1,3 +1,5 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-development-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-development-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-development-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-development-light.webp" width="880" alt="Development. Run it, test it, record a page."></picture>
+
 **English** · [简体中文](开发)
 
 ## Commands
@@ -15,8 +17,12 @@
 | `pnpm visual` | Light and dark screenshot tests of the interface |
 | `pnpm fixtures:dev` / `fixtures:build` / `fixtures:preview` | The test sites: dev server, build, preview on port 4173 |
 | `pnpm capture` | Records a real application page |
+| `pnpm build:recorder` | Builds an extension that records a page from your own browser, for forms behind a login |
+| `pnpm capture:import` | Turns such a recording into a sample, with personal details taken out |
 | `pnpm test:captured` | Replays recorded pages and scores them |
 | `pnpm accuracy:table` | Writes the per-platform accuracy table |
+| `pnpm coverage:triage` | Lists the boxes left empty in the recorded pages, with the reason |
+| `pnpm store:screenshots` | Takes the store pictures, in both languages and themes |
 | `pnpm live-check` | One guarded run on a live page |
 
 ## Test layers
@@ -68,7 +74,13 @@ Runs the built extension with the fictional resume on a real page, with **every 
 
 ## Continuous integration
 
-`.github/workflows/mobile-build.yml` runs the Android native unit tests (including the keyboard's no-network check) and builds the R8-shrunk prod APK and AAB. The extension's own tests run locally for now.
+| Workflow | When | What it does |
+|---|---|---|
+| `extension.yml` | Pushes to `main` and `feat/**`, pull requests | Checks types, runs the unit tests, builds the extension |
+| `mobile-build.yml` | The same | Runs the Android native unit tests, including the keyboard's no-network check, and builds the shrunk prod APK and AAB |
+| `release.yml` | A pushed version tag | Builds the extension and the signed app, and opens a draft release |
+
+The browser tests run on the developer's computer: drivers, the built extension, replay and screenshots. [`RELEASING.md`](https://github.com/LewisSwan24/resume-autofill/blob/main/RELEASING.md) has the steps of a release.
 
 ## Commits
 

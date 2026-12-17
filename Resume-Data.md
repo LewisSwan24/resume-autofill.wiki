@@ -1,11 +1,15 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-resume-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-resume-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-resume-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-resume-light.webp" width="880" alt="Resume data. What a resume can hold, and how to bring one in."></picture>
+
 **English** · [简体中文](简历资料)
 
-## The 19 modules
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/editor-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/editor-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/editor-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/editor-light.webp" width="880" alt="Two resumes, side by side. Keep one in Chinese and one in English, and switch with one button. Import a PDF or Word file, and check each value before it is saved. The screenshot shows the resume library with a Chinese and an English resume."></picture>
+
+## The 21 modules
 
 | Kind | Modules |
 |---|---|
-| Single | Basics (including native place, household registration, student origin and current location), contact, work rights, job intention, emergency contact, diversity, self-introduction and hobbies |
-| Repeatable | Education, work, projects, campus activities, awards, languages, certificates, skills, family, referees, custom answers |
+| Single | Basics (including native place, household registration, student origin and current location), contact, work rights, job intention, application questions, emergency contact, diversity, self-introduction and hobbies |
+| Repeatable | Education, work, projects, work samples, campus activities, awards, languages, certificates, skills, family, referees, custom answers |
 | Files | Attachments |
 
 Dates are `YYYY-MM` or `YYYY-MM-DD`; a wrong format is flagged in place. Changes save on their own.
@@ -14,11 +18,13 @@ Dates are `YYYY-MM` or `YYYY-MM-DD`; a wrong format is flagged in place. Changes
 
 Four slots: **resume**, **ID photo**, **transcript** and **portfolio**. Files are kept in IndexedDB, up to 10 MB each.
 
-During a fill a file goes only to the frame that actually has an upload box. A box labelled 作品集, 作品附件 or Portfolio gets the portfolio; a box that asks for "resume/portfolio" in one gets the resume only.
+During a fill a file goes only to the frame that actually has an upload box. A box labelled 作品集, 作品附件 or Portfolio gets the portfolio; a box that asks for "resume/portfolio" in one gets the resume only. In the next version, each work sample can have a file of its own. Without one, it uses the portfolio file.
 
 ## Importing a PDF or Word resume
 
 Upload a `.pdf` or `.docx` (up to 10 MB) on the options page. Parsing runs entirely on your machine (pdf.js for PDF, mammoth for Word), and every value it finds is shown next to the line it came from. Save it as a new resume, or merge it into an existing one after looking at the differences.
+
+In the next version, the merge becomes an update. What the file says replaces the education, work, projects and skills in the resume you have open. Anything the file doesn't mention stays, and you can undo it. You can also leave out entries you don't want. A form takes skills and projects one at a time, so a shorter list makes a shorter fill.
 
 ## Chinese and English resumes
 

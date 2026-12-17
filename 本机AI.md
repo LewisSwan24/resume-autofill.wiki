@@ -1,3 +1,5 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-ai-zh-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-ai-zh-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-ai-zh-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-ai-zh-light.webp" width="880" alt="本机 AI。可选的写作帮手，只在你的电脑上跑。"></picture>
+
 [English](Local-AI) · **简体中文**
 
 AI 功能**全部可选**，默认不需要。字段识别和填写本身不用任何模型，靠词典、规则和站点适配器。
@@ -20,4 +22,4 @@ AI 功能**全部可选**，默认不需要。字段识别和填写本身不用�
 
 ## 关掉它
 
-在设置里选「仅纯本地 BM25 记忆检索」，就不会调用任何模型。不开启 Ollama 时，扩展不会访问任何网络地址。
+在设置里选「仅纯本地 BM25 记忆检索」，就不会调用任何模型。不开启 Ollama 时，扩展不会访问网上或本机的任何地址。只有你自己发起同步时，才会直接连到你的另一台设备。

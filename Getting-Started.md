@@ -1,30 +1,22 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-start-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-start-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-start-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-start-light.webp" width="880" alt="Getting started. Install it and fill your first form."></picture>
+
 **English** · [简体中文](安装与上手)
 
-## What you need
+## Install the release
 
-- Node.js 22 or later, and pnpm
-- Chrome 114 or later (for the side panel)
+1. Download `resume-autofill-<version>-chrome.zip` from [the latest release](https://github.com/LewisSwan24/resume-autofill/releases/latest) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode** at the top right.
+3. Click **Load unpacked** and choose the folder you unzipped.
 
-## Build and load the extension
+You need Chrome 114 or later, because the extension uses the side panel. For the phone, see [Android App](Android-App).
 
-```powershell
-git clone https://github.com/LewisSwan24/resume-autofill.git
-cd resume-autofill
-pnpm i
-pnpm build          # output in .output/chrome-mv3
-```
-
-1. Open `chrome://extensions` and turn on **Developer mode** at the top right.
-2. Click **Load unpacked** and choose the `.output/chrome-mv3` folder.
-3. After each new `pnpm build`, press the reload icon on the extension's card.
-
-On first install the welcome page opens with two **fictional** sample resumes, one Chinese (`zh-CN`) and one English (`en-AU`). They are only for trying it out; replace them with your own.
+On first install the welcome page opens with two **made-up** sample resumes, one Chinese (`zh-CN`) and one English (`en-AU`). They are only for trying it out, so replace them with your own.
 
 ## Add your own resume
 
 Open the **options page** from the extension icon, the side panel or the summary card:
 
-- fill in the 19 modules directly (changes save on their own);
+- fill in the 21 modules directly (changes save on their own);
 - or import a PDF or Word resume and check each value before saving (see [Resume Data](Resume-Data));
 - put your resume PDF, ID photo, transcript and portfolio file under **Attachments**.
 
@@ -50,3 +42,16 @@ pnpm fixtures:preview     # fixed port 4173
 | Native HTML (English) | <http://localhost:4173/native/> (with an iframe) | English sample |
 | Ant Design (Chinese) | <http://localhost:4173/antd/> | Chinese sample |
 | Element Plus (Chinese) | <http://localhost:4173/element/> | Chinese sample |
+
+## Build it yourself
+
+You need Node.js 22 or later and pnpm.
+
+```powershell
+git clone https://github.com/LewisSwan24/resume-autofill.git
+cd resume-autofill
+pnpm i
+pnpm build          # output in .output/chrome-mv3
+```
+
+Load `.output/chrome-mv3` the same way as a release. After each new `pnpm build`, press the reload icon on the extension's card.

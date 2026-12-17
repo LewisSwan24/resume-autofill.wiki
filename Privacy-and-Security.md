@@ -1,4 +1,8 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-privacy-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-privacy-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-privacy-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-privacy-light.webp" width="880" alt="Privacy and security. Where your data is, and who gets to see it."></picture>
+
 **English** · [简体中文](隐私与安全)
+
+The full policy is in [PRIVACY.md](https://github.com/LewisSwan24/resume-autofill/blob/main/PRIVACY.md). This page adds the technical detail.
 
 ## Where your data is kept
 

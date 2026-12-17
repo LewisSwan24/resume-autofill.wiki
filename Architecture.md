@@ -1,31 +1,14 @@
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-architecture-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-architecture-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-architecture-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/top-architecture-light.webp" width="880" alt="Architecture. How the code is put together."></picture>
+
 **English** · [简体中文](架构)
 
 ## One core, two shells
 
-```mermaid
-flowchart TB
-    subgraph Core["Shared core: src/"]
-        Schema["schema: the resume model (Zod)"]
-        Dict["dictionary: bilingual words, options, places"]
-        Engine["engine + fill: scan, classify, plan, fill, report"]
-        Drivers["drivers + adapters: UI libraries, platforms, sites"]
-        Import["import: offline PDF and Word"]
-    end
-    subgraph Ext["Chrome extension (WXT + React, MV3)"]
-        BG["background"]
-        CS["content script (every frame)"]
-        Pages["options / side panel / floating button"]
-    end
-    subgraph Mobile["Android app (Capacitor)"]
-        App["mobile/app: screens"]
-        Inject["mobile/inject: the engine inside pages"]
-        Native["native: vault, fill browser, keyboard"]
-    end
-    Core --> Ext
-    Core --> Mobile
-```
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/shells-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/shells-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/shells-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/shells-light.webp" width="880" alt="One engine, two places to use it. The shared engine in src holds the resume model, the dictionaries, the engine that finds, matches, plans, fills and reports, and the drivers and adapters. The Chrome extension adds the floating button, side panel, resume editor and a script in every frame. The Android app adds a fill browser, resume keyboard, tracker and encrypted storage."></picture>
 
 ## The steps of one fill
+
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/steps-phone-dark.webp"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/steps-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/steps-dark.webp"><img src="https://raw.githubusercontent.com/wiki/LewisSwan24/resume-autofill/images/steps-light.webp" width="880" alt="What happens when you press fill. Look: it finds the boxes in every frame of the page, and no resume data is sent yet. Match: it reads labels in Chinese and English and works out what each box asks. Fill: it writes one box at a time and reads each one back. Tell you: it outlines each box and lists what went in and what did not. Rules and word lists do the matching, with no AI model."></picture>
 
 | Step | Code | What happens |
 |---|---|---|
@@ -58,4 +41,4 @@ Multi-page forms are walked by `autoAdvance.ts` and `wizardSession.ts`: press th
 
 ## The resume model
 
-`src/schema/` defines the resume with Zod v4: 19 modules, with field keys such as `education.school` and `attachments.portfolio`. `src/schema/fieldKeys.ts` lists every key, and the migrations upgrade older data. `src/editor/` holds the editor's logic, shared by the extension and the Android app.
+`src/schema/` defines the resume with Zod v4: 21 modules, with field keys such as `education.school` and `attachments.portfolio`. `src/schema/fieldKeys.ts` lists every key, and the migrations upgrade older data. `src/editor/` holds the editor's logic, shared by the extension and the Android app.
